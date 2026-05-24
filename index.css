@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base styles ──────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --color-brand: #22c55e;
+    --color-brand-dim: #166534;
+    --color-surface: #0f172a;
+    --color-surface-mid: #1e293b;
+    --color-border: #334155;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #020617;
+    color: #f1f5f9;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Scrollbar styling for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+}
+
+/* ── Component layer ──────────────────────────────────────────────────────── */
+@layer components {
+  /* Primary button */
+  .btn-primary {
+    @apply bg-green-500 hover:bg-green-400 text-slate-900 font-semibold
+           px-4 py-2 rounded-lg transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed
+           active:scale-95;
+  }
+
+  /* Secondary / ghost button */
+  .btn-secondary {
+    @apply bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium
+           px-4 py-2 rounded-lg border border-slate-700
+           transition-all duration-200 active:scale-95;
+  }
+
+  /* Card surface */
+  .card {
+    @apply bg-slate-900 border border-slate-800 rounded-xl;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full bg-slate-800 border border-slate-700
+           text-slate-100 placeholder-slate-500
+           rounded-lg px-4 py-2.5
+           focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5
+           text-xs font-medium rounded-full;
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-500;
+  }
+}
+
+/* ── Markdown prose styles ────────────────────────────────────────────────── */
+.markdown-body {
+  @apply text-slate-300 leading-relaxed;
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-slate-100 font-semibold mt-6 mb-3;
+  }
+  h1 { @apply text-2xl; }
+  h2 { @apply text-xl border-b border-slate-800 pb-2; }
+  h3 { @apply text-lg; }
+
+  p { @apply mb-4; }
+
+  a { @apply text-green-400 hover:text-green-300 underline; }
+
+  code {
+    @apply bg-slate-800 text-green-300 px-1.5 py-0.5 rounded
+           font-mono text-sm;
+  }
+
+  pre {
+    @apply bg-slate-800 rounded-lg p-4 overflow-x-auto mb-4;
+    code { @apply bg-transparent p-0; }
+  }
+
+  ul, ol {
+    @apply pl-6 mb-4 space-y-1;
+  }
+  ul { @apply list-disc; }
+  ol { @apply list-decimal; }
+
+  blockquote {
+    @apply border-l-4 border-green-500 pl-4 italic text-slate-400 my-4;
+  }
+
+  table {
+    @apply w-full border-collapse mb-4 text-sm;
+    th {
+      @apply bg-slate-800 text-slate-200 font-semibold
+             px-4 py-2 text-left border border-slate-700;
+    }
+    td {
+      @apply px-4 py-2 border border-slate-800;
+    }
+    tr:nth-child(even) {
+      @apply bg-slate-900/50;
+    }
+  }
+
+  hr { @apply border-slate-800 my-6; }
+}
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress bar animation */
+.progress-bar {
+  transition: width 0.5s ease-in-out;
+}
